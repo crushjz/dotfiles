@@ -120,14 +120,18 @@ vim.keymap.set('n', '<C-S-j>', ':split<CR>', { desc = 'Split horizontally' })
 --  Use CTRL+<hjkl> to switch between windows
 --
 --  See `:help wincmd` for a list of all window commands
-vim.keymap.set('n', '<C-h>', function() require('smart-splits').move_cursor_left() end,
-  { desc = 'Move focus to the left window' })
-vim.keymap.set('n', '<C-l>', function() require('smart-splits').move_cursor_right() end,
-  { desc = 'Move focus to the right window' })
-vim.keymap.set('n', '<C-j>', function() require('smart-splits').move_cursor_down() end,
-  { desc = 'Move focus to the lower window' })
-vim.keymap.set('n', '<C-k>', function() require('smart-splits').move_cursor_up() end,
-  { desc = 'Move focus to the upper window' })
+vim.keymap.set('n', '<C-h>', function()
+  require('smart-splits').move_cursor_left()
+end, { desc = 'Move focus to the left window' })
+vim.keymap.set('n', '<C-l>', function()
+  require('smart-splits').move_cursor_right()
+end, { desc = 'Move focus to the right window' })
+vim.keymap.set('n', '<C-j>', function()
+  require('smart-splits').move_cursor_down()
+end, { desc = 'Move focus to the lower window' })
+vim.keymap.set('n', '<C-k>', function()
+  require('smart-splits').move_cursor_up()
+end, { desc = 'Move focus to the upper window' })
 
 -- Close current buffer
 vim.keymap.set('n', '<C-q>', ':q<CR>', { desc = 'Close current buffer' })
@@ -138,15 +142,18 @@ vim.keymap.set('n', '<C-q>', ':q<CR>', { desc = 'Close current buffer' })
 -- Requires kitty setting: macos_option_as_alt yes
 -- Requires ghostty: macos-option-as-alt=true
 -- Requires tmux: extended-keys on
-vim.keymap.set('n', '<C-M-h>', function() require('smart-splits').resize_left() end,
-  { noremap = true, silent = true, desc = 'Resize split left' })
-vim.keymap.set('n', '<C-M-j>', function() require('smart-splits').resize_down() end,
-  { noremap = true, silent = true, desc = 'Resize split down' })
-vim.keymap.set('n', '<C-M-k>', function() require('smart-splits').resize_up() end,
-  { noremap = true, silent = true, desc = 'Resize split up' })
-vim.keymap.set('n', '<C-M-l>', function() require('smart-splits').resize_right() end,
-  { noremap = true, silent = true, desc = 'Resize split right' })
-
+vim.keymap.set('n', '<C-M-h>', function()
+  require('smart-splits').resize_left()
+end, { noremap = true, silent = true, desc = 'Resize split left' })
+vim.keymap.set('n', '<C-M-j>', function()
+  require('smart-splits').resize_down()
+end, { noremap = true, silent = true, desc = 'Resize split down' })
+vim.keymap.set('n', '<C-M-k>', function()
+  require('smart-splits').resize_up()
+end, { noremap = true, silent = true, desc = 'Resize split up' })
+vim.keymap.set('n', '<C-M-l>', function()
+  require('smart-splits').resize_right()
+end, { noremap = true, silent = true, desc = 'Resize split right' })
 
 -- Move between buffers
 -- vim.api.nvim_set_keymap('n', '[[', ':bprev<CR>', { desc = 'Previous buffer', noremap = true, silent = true })
@@ -181,11 +188,11 @@ vim.filetype.add {
 
 --------------------------------------------------------------------------------
 -- [[ Auto-install vim-plug & plugins on first run ]]
-local data_dir = vim.fn.stdpath('data')
+local data_dir = vim.fn.stdpath 'data'
 if vim.fn.empty(vim.fn.glob(data_dir .. '/site/autoload/plug.vim')) == 1 then
   vim.cmd('silent !curl -fLo ' .. data_dir .. '/site/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim')
   vim.o.runtimepath = vim.o.runtimepath
-  vim.cmd('autocmd VimEnter * PlugInstall --sync | source $MYVIMRC')
+  vim.cmd 'autocmd VimEnter * PlugInstall --sync | source $MYVIMRC'
 end
 
 -- [[ Plugins ]]
@@ -227,7 +234,7 @@ Plug 'ziglang/zig.vim'
 Plug('dmtrKovalenko/fff.nvim', {
   ['do'] = function()
     require('fff.download').download_or_build_binary()
-  end
+  end,
 })
 
 -- Completion
