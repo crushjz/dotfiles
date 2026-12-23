@@ -1,4 +1,4 @@
-require('smart-splits').setup({
+require('smart-splits').setup {
   -- Ignored buffer types (won't resize/move)
   ignored_buftypes = {
     'NvimTree',
@@ -17,8 +17,8 @@ require('smart-splits').setup({
     -- Keep the cursor on the same screen row when moving horizontally
     same_row = true,
   },
-  -- tmux integration settings
+  -- No multiplexer backend
   mux = {
-    backend = 'tmux',
+    backend = nil,
   },
-})
+}
