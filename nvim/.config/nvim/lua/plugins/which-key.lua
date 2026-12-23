@@ -7,4 +7,5 @@ wk.add {
   { '<leader>h', group = 'Session [H]istory' },
   { '<leader>g', group = 'Git' },
   { '<leader>c', group = 'AI tools' },
+  { '<leader>t', group = '[T]oggle' },
 }
